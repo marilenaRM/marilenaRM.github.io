@@ -1,0 +1,84 @@
+---
+import '@fontsource-variable/ubuntu-sans';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import { profile } from '../data/profile';
+import { defaultLang, langs, localePath, ui, type Lang } from '../i18n';
+import { getCv } from '../lib/cv';
+
+interface Props {
+  lang: Lang;
+  /** Path of this page in each language, e.g. `{ fr: '/projects/x/', en: '/en/projects/x/' }`. */
+  alternates: Partial<Record<Lang, string>>;
+  title?: string;
+  description?: string;
+}
+
+const { lang, alternates, title, description = profile.intro[lang] } = Astro.props;
+const t = ui[lang];
+const pageTitle = title ? `${title} · ${profile.name}` : `${profile.name} — ${profile.role}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+const cv = getCv(lang);
+const [firstName, ...lastName] = profile.name.split(' ');
+const initials = profile.name
+  .split(' ')
+  .map((part) => part[0])
+  .join('');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {Object.entries(alternates).map(([hreflang, path]) => <link rel="alternate" hreflang={hreflang} href={new URL(path, Astro.site)} />)}
+    {alternates[defaultLang] && <link rel="alternate" hreflang="x-default" href={new URL(alternates[defaultLang], Astro.site)} />}
+
+    <meta property="og:type" content={title ? 'article' : 'website'} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={t.ogLocale} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href={localePath(lang)} class="brand" aria-label={t.home}>
+          <span class="brand-mark color-shift" aria-hidden="true">{initials}</span>
+          <span class="brand-name">{firstName}<span class="brand-accent">{lastName.join(' ')}</span></span>
+        </a>
+        <nav class="navbar-end">
+          {cv && <a href={cv} class="navbar-cv" download>CV ↓</a>}
+          <span class="langs" aria-label={t.language}>
+            {
+              langs.map((other) =>
+                other === lang ? (
+                  <span aria-current="true">{other.toUpperCase()}</span>
+                ) : (
+                  <a href={alternates[other] ?? localePath(other)} hreflang={other} lang={other}>
+                    {other.toUpperCase()}
+                  </a>
+                ),
+              )
+            }
+          </span>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>{profile.name} · {profile.role}</span>
+        <span class="footer-links">{profile.links.map((link) => <a href={link.url}>{link.label}</a>)}</span>
+      </div>
+    </footer>
+  </body>
+</html>

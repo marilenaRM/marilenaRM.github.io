@@ -1,0 +1,171 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Terminal from '../../components/Terminal.astro';
+import { profile } from '../../data/profile';
+import { langParam, langs, localePath, ui, type Lang } from '../../i18n';
+import { getCv } from '../../lib/cv';
+import { formatPeriod, getProjects, getSkills } from '../../lib/projects';
+
+export const getStaticPaths = (() => langs.map((lang) => ({ params: { lang: langParam(lang) }, props: { lang } }))) satisfies GetStaticPaths;
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const projects = await getProjects(lang);
+const featured = projects.filter((p) => p.data.featured);
+const others = projects.filter((p) => !p.data.featured);
+const skills = getSkills(projects);
+const cv = getCv(lang);
+const alternates = Object.fromEntries(langs.map((l) => [l, localePath(l)]));
+const about = profile.about[lang];
+---
+
+<Base lang={lang} alternates={alternates}>
+  <div class="hero color-shift">
+    <div class="container hero-grid">
+      <div>
+        <p class="hero-eyebrow">{profile.company}</p>
+        <h1 class="hero-title">
+          {profile.name}
+          <span class="hero-pill">{profile.role}</span>
+        </h1>
+        <ul class="hero-headline">
+          {profile.headline[lang].map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="hero-bio">{profile.intro[lang]}</p>
+        <div class="hero-actions">
+          {cv && <a href={cv} class="btn btn-light" download>{t.downloadCv} <span aria-hidden="true">↓</span></a>}
+          <a href="#projects" class:list={['btn', cv ? 'btn-outline' : 'btn-light']}>{t.seeProjects} <span aria-hidden="true">↓</span></a>
+          {profile.links.map((link) => <a href={link.url} class="btn btn-outline">{link.label} <span aria-hidden="true">↗</span></a>)}
+        </div>
+      </div>
+      <Terminal lang={lang} />
+    </div>
+  </div>
+
+  <section class="section section-secondary" id="about">
+    <div class="container about">
+      <h2 class="section-heading">{t.about}</h2>
+      <div class="about-text">
+        {about.before.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <h3 class="about-subtitle">{about.achievementsTitle}</h3>
+      <ul class="achievements">
+        {about.achievements.map((achievement) => <li class="card">{achievement}</li>)}
+      </ul>
+      <div class="about-text">
+        {about.after.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  {
+    featured.length > 0 && (
+      <section class="section" id="projects">
+        <div class="container">
+          <h2 class="section-heading">{t.featured}</h2>
+          <div class="cards">
+            {featured.map((project) => <ProjectCard project={project} lang={lang} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    skills.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <h2 class="section-heading">{t.skills}</h2>
+          <ul class="skills">
+            {skills.map((skill) => (
+              <li class="skill card">
+                <span class="skill-head">
+                  <span class="skill-name">{skill.name}</span>
+                  <span class="skill-count">{t.projectCount(skill.projects.length)}</span>
+                </span>
+                <span class="skill-projects">
+                  {skill.projects.map((project) => (
+                    <a href={localePath(lang, `/projects/${project.slug}/`)}>{project.data.title}</a>
+                  ))}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section section-secondary" id="experience">
+    <div class="container">
+      <h2 class="section-heading">{t.experience}</h2>
+      <ol class="timeline">
+        {
+          profile.experience.map((job) => (
+            <li class="timeline-item">
+              <div class="timeline-head">
+                <h3 class="timeline-company">{job.company}</h3>
+                <span class="timeline-period">{job.period[lang]}</span>
+              </div>
+              <p class="timeline-title">{job.title[lang]}</p>
+              <p class="timeline-summary">{job.summary[lang]}</p>
+              {job.items[lang].length > 0 && (
+                <ul class="timeline-items">
+                  {job.items[lang].map(([lead, text]) => (
+                    <li>
+                      <strong>{lead}</strong> {text}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  {
+    others.length > 0 && (
+      <section class="section" id={featured.length > 0 ? undefined : 'projects'}>
+        <div class="container">
+          <h2 class="section-heading">{featured.length > 0 ? t.otherProjects : t.projects}</h2>
+          <ul class="rows">
+            {others.map((project) => (
+              <li>
+                <a href={localePath(lang, `/projects/${project.slug}/`)} class="row card">
+                  <span class="row-period">{formatPeriod(project.data, lang)}</span>
+                  <span class="row-body">
+                    <span class="row-title">{project.data.title}</span>
+                    <span class="row-summary">{project.data.summary}</span>
+                  </span>
+                  <span class:list={['badge', project.data.visibility]}>{t[project.data.visibility]}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    cv && (
+      <section class="cta color-shift">
+        <div class="container cta-inner">
+          <div>
+            <h2 class="cta-title">{t.ctaTitle}</h2>
+            <p>{t.ctaText}</p>
+          </div>
+          <a href={cv} class="btn btn-light" download>{t.downloadCv} <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+    )
+  }
+</Base>

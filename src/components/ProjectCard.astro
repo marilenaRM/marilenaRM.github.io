@@ -1,0 +1,24 @@
+---
+import { localePath, ui, type Lang } from '../i18n';
+import { formatPeriod, type Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+}
+
+const { project, lang } = Astro.props;
+const { title, summary, stack, visibility } = project.data;
+---
+
+<a href={localePath(lang, `/projects/${project.slug}/`)} class="card card-hover project-card">
+  <span class="card-meta">
+    <span>{formatPeriod(project.data, lang)}</span>
+    <span class:list={['badge', visibility]}>{ui[lang][visibility]}</span>
+  </span>
+  <span class="card-title">{title}</span>
+  <span class="card-summary">{summary}</span>
+  <span class="tags">
+    {stack.map((tech) => <span class="tag">{tech}</span>)}
+  </span>
+</a>

@@ -1,0 +1,19 @@
+---
+import { profile } from '../data/profile';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const variable = `$${profile.name.split(' ')[0].toLowerCase()}`;
+---
+
+<pre class="terminal" aria-label={profile.facts.map((fact) => fact.comment[lang]).join('. ')}><code><span class="variable">{variable}</span> = <span class="keyword">new</span> <span class="title">Engineer</span>(
+    company: <span class="string">'{profile.company}'</span>,
+    role: <span class="string">'{profile.role}'</span>,
+);
+{profile.facts.map((fact) => (
+  <>{'\n'}<span class="comment">// {fact.comment[lang]}</span>{'\n'}<span class="variable">{variable}</span>-&gt;<span class="title">{fact.method}</span>();</>
+))}</code></pre>

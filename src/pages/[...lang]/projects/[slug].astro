@@ -1,0 +1,95 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { getRepoStats } from '../../../lib/github';
+import { langParam, langs, localePath, ui, type Lang } from '../../../i18n';
+import { formatPeriod, getProjects, type Project } from '../../../lib/projects';
+
+export const getStaticPaths = (async () => {
+  const projectsByLang = await Promise.all(langs.map(async (lang) => ({ lang, projects: await getProjects(lang) })));
+
+  return projectsByLang.flatMap(({ lang, projects }) =>
+    projects.map((project) => {
+      // Only link to the languages this project is actually published in.
+      const alternates = Object.fromEntries(
+        projectsByLang
+          .filter((other) => other.projects.some((p) => p.slug === project.slug))
+          .map((other) => [other.lang, localePath(other.lang, `/projects/${project.slug}/`)]),
+      );
+
+      return { params: { lang: langParam(lang), slug: project.slug }, props: { lang, project, alternates } };
+    }),
+  );
+}) satisfies GetStaticPaths;
+
+interface Props {
+  lang: Lang;
+  project: Project;
+  alternates: Partial<Record<Lang, string>>;
+}
+
+const { lang, project, alternates } = Astro.props;
+const t = ui[lang];
+const { title, summary, role, context, stack, visibility, repo, links } = project.data;
+const { Content } = await render(project.entry);
+const stats = repo ? await getRepoStats(repo) : null;
+const dateFormat = new Intl.DateTimeFormat(t.locale, { dateStyle: 'long' });
+---
+
+<Base lang={lang} alternates={alternates} title={title} description={summary}>
+  <div class="hero hero-compact color-shift">
+    <div class="container">
+      <a href={localePath(lang)} class="back">{t.allProjects}</a>
+      <h1 class="project-title">{title}</h1>
+      <p class="project-lead">{summary}</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container project-layout">
+      <aside class="card project-meta">
+        <dl>
+          <div><dt>{t.period}</dt><dd>{formatPeriod(project.data, lang)}</dd></div>
+          {role && <div><dt>{t.role}</dt><dd>{role}</dd></div>}
+          <div><dt>{t.context}</dt><dd>{t.contexts[context]}</dd></div>
+          <div><dt>{t.visibility}</dt><dd><span class:list={['badge', visibility]}>{t[visibility]}</span></dd></div>
+          {
+            stats && (
+              <div>
+                <dt>GitHub</dt>
+                <dd>
+                  <a href={stats.url}>{repo}</a>
+                  <br />
+                  <span class="muted">{t.updatedOn} {dateFormat.format(stats.pushedAt)}</span>
+                </dd>
+              </div>
+            )
+          }
+        </dl>
+        {
+          stack.length > 0 && (
+            <div class="tags">
+              {stack.map((tech) => <span class="tag">{tech}</span>)}
+            </div>
+          )
+        }
+        {
+          links.length > 0 && (
+            <ul class="project-links">
+              {links.map((link) => (
+                <li>
+                  <a href={link.url}>{link.label} <span aria-hidden="true">↗</span></a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </aside>
+
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </section>
+</Base>
