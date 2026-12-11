@@ -45,6 +45,35 @@ const initials = profile.name
     <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content={t.ogLocale} />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <script is:inline define:vars={{ lang, alternates, langs }}>
+      // Arriving from outside the site: go to the language last picked with FR / EN,
+      // otherwise to the browser language, when this page exists in that language.
+      // Navigation inside the site is never redirected.
+      try {
+        const external = !document.referrer || new URL(document.referrer).origin !== location.origin;
+        // Crawlers must index each language at its own URL (hreflang does the rest).
+        const crawler = /bot|crawl|spider|slurp|preview/i.test(navigator.userAgent);
+        if (external && !crawler) {
+          const stored = localStorage.getItem('lang');
+          const preferred = langs.includes(stored)
+            ? stored
+            : (navigator.languages || [navigator.language])
+                .map((tag) => tag.slice(0, 2).toLowerCase())
+                .find((code) => langs.includes(code));
+          const target = preferred && preferred !== lang && alternates[preferred];
+          if (target) location.replace(target + location.search + location.hash);
+        }
+      } catch {}
+      // Clicking FR / EN remembers the choice, which then wins over the browser language.
+      document.addEventListener('click', (event) => {
+        const link = event.target.closest && event.target.closest('a[data-set-lang]');
+        if (!link) return;
+        try {
+          localStorage.setItem('lang', link.dataset.setLang);
+        } catch {}
+      });
+    </script>
   </head>
   <body>
     <header class="navbar">
@@ -61,7 +90,7 @@ const initials = profile.name
                 other === lang ? (
                   <span aria-current="true">{other.toUpperCase()}</span>
                 ) : (
-                  <a href={alternates[other] ?? localePath(other)} hreflang={other} lang={other}>
+                  <a href={alternates[other] ?? localePath(other)} hreflang={other} lang={other} data-set-lang={other}>
                     {other.toUpperCase()}
                   </a>
                 ),
