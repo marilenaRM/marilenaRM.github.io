@@ -1,6 +1,6 @@
 ---
-import '@fontsource-variable/ubuntu-sans';
-import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
 import '../styles/global.css';
 import { profile } from '../data/profile';
 import { defaultLang, langs, localePath, ui, type Lang } from '../i18n';
@@ -77,9 +77,9 @@ const initials = profile.name
   </head>
   <body>
     <header class="navbar">
-      <div class="container navbar-inner">
+      <div class="navbar-inner">
         <a href={localePath(lang)} class="brand" aria-label={t.home}>
-          <span class="brand-mark color-shift" aria-hidden="true">{initials}</span>
+          <span class="brand-mark" aria-hidden="true">{initials}</span>
           <span class="brand-name">{firstName}<span class="brand-accent">{lastName.join(' ')}</span></span>
         </a>
         <nav class="navbar-end">
@@ -100,6 +100,11 @@ const initials = profile.name
         </nav>
       </div>
     </header>
+    <div class="backdrop" aria-hidden="true">
+      <span class="blob blob-1"></span>
+      <span class="blob blob-2"></span>
+      <span class="blob blob-3"></span>
+    </div>
     <main>
       <slot />
     </main>

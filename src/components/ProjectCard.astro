@@ -11,7 +11,7 @@ const { project, lang } = Astro.props;
 const { title, summary, stack, visibility } = project.data;
 ---
 
-<a href={localePath(lang, `/projects/${project.slug}/`)} class="card card-hover project-card">
+<a href={localePath(lang, `/projects/${project.slug}/`)} class="panel project-card">
   <span class="card-meta">
     <span>{formatPeriod(project.data, lang)}</span>
     <span class:list={['badge', visibility]}>{ui[lang][visibility]}</span>

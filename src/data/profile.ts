@@ -23,6 +23,13 @@ export const profile = {
     fr: 'Je conçois et fais tourner des systèmes backend en production, jusqu’à 500 000 requêtes par jour, et avant d’en écrire une ligne, je vérifie qu’on s’attaque au bon problème : chez Decathlon, remettre en question une seule demande a fait baisser de 90 % les erreurs de notre API publique.',
     en: 'I build and run backend systems in production, up to 500,000 requests a day, and before I write any of it, I like to check that we’re solving the right problem: at Decathlon, questioning a single requirement cut errors on our public API by 90%.',
   },
+  // Figures quoted in the LinkedIn About and Experience sections, shown as key numbers.
+  metrics: [
+    { value: { fr: '500 000', en: '500,000' }, label: { fr: 'requêtes par jour sur l’API publique de Decathlon', en: 'requests a day on Decathlon’s public API' } },
+    { value: { fr: '−90 %', en: '−90%' }, label: { fr: 'd’erreurs après l’onboarding individuel des équipes', en: 'errors after one-to-one team onboarding' } },
+    { value: { fr: '50+', en: '50+' }, label: { fr: 'consommateurs, aucune intégration cassée', en: 'consumers, no integration ever broken' } },
+    { value: { fr: '< 1 h', en: '< 1 h' }, label: { fr: 'pour un audit projet, contre plusieurs jours', en: 'per project audit, down from several days' } },
+  ],
   // Rest of About, in order: paragraphs, then the three achievements, then the closing paragraphs.
   about: {
     fr: {
@@ -32,7 +39,7 @@ export const profile = {
       achievementsTitle: 'Trois réalisations qui me tiennent à cœur',
       achievements: [
         'Chez Decathlon, j’ai fait tourner cette API publique pendant plus de deux ans pour plus de cinquante consommateurs, et aucune montée de version n’a cassé d’intégration. La baisse de 90 % est venue d’un onboarding individuel des équipes internes, à la place de l’inscription automatique.',
-        'J’ai construit un moteur d’audit sur une quarantaine de règles PHPStan maison : un audit client qui prenait plusieurs jours prend maintenant moins d’une heure.',
+        'J’ai construit un moteur d’audit sur une quarantaine de règles PHPStan maison : un audit projet qui prenait plusieurs jours prend maintenant moins d’une heure.',
         'Mon équipe livre désormais avec le pipeline multi-agents que j’ai mis au point sur Claude Code : près de la moitié d’un backlog de 160 fonctionnalités est partie en deux mois. Des revues automatisées vérifient chaque changement, mais c’est un développeur qui décide de chaque merge. L’IA est un levier, elle ne me décharge de rien : le code livré, j’en réponds.',
       ],
       after: [
@@ -47,7 +54,7 @@ export const profile = {
       achievementsTitle: 'Three things I’m proud of',
       achievements: [
         'At Decathlon, I ran that public API for more than fifty consumers over two years, and no version change ever broke an integration. The 90% drop came from replacing automatic sign-ups with one-to-one onboarding of internal teams.',
-        'I built an audit engine on about 40 custom PHPStan rules: a client audit that used to take several days now takes under an hour.',
+        'I built an audit engine on about 40 custom PHPStan rules: a project audit that used to take several days now takes under an hour.',
         'My team now ships through the multi-agent pipeline I set up on Claude Code, and nearly half of a 160-feature backlog went out in two months. Automated reviews check every change, but a developer makes the call on every merge. AI is leverage, never a transfer of responsibility: the code that ships is mine.',
       ],
       after: [
@@ -69,7 +76,7 @@ export const profile = {
         fr: [
           ['Application interne de suivi de projets, AI-first.', 'Construite avec un Product Manager dans une équipe de trois et livrée via le pipeline multi-agents que j’ai conçu : tickets et maquettes lus dans YouTrack, implémentation et tests par les agents, puis revue automatisée du code, des maquettes, du design system et de l’accessibilité. Un développeur valide avant chaque merge. Plusieurs user stories complètes par jour ; près de la moitié d’un backlog d’environ 160 fonctionnalités livrée en deux mois.'],
           ['Stealth Communications, New York.', 'Contribution à une migration d’un legacy vers une architecture hexagonale, par petites étapes et sans interruption de service. En équipe : API d’administration et back-office, recherche Meilisearch, interfaces temps réel avec Mercure. Full remote, asynchrone, en anglais.'],
-          ['Moteur d’audit de qualité de code.', 'Une quarantaine de règles PHPStan sur mesure en remplacement d’une revue manuelle : un audit client est passé de plusieurs jours à moins d’une heure, avec des livrables homogènes d’un client à l’autre.'],
+          ['Moteur d’audit de qualité de code.', 'Une quarantaine de règles PHPStan sur mesure en remplacement d’une revue manuelle : un audit projet est passé de plusieurs jours à moins d’une heure, avec des livrables homogènes d’un projet à l’autre.'],
           ['Allopneus, vente de pneus en ligne.', 'Flux de paiement, de commande et de facturation pour 5 000 à 12 000 commandes par jour, avec des données financières cohérentes entre entités ; astreinte et gestion des incidents.'],
           ['Ministère de l’Intérieur.', 'Renfort sur un système de suivi des scellés de la police : corrections, export de données récurrent, tests et CI.'],
           ['Open source et conférences.', 'Auteur de TurboToastBundle ; contributions mergées sur pylint, la documentation Symfony, GotenbergBundle et Twig, pull requests en revue sur symfony/ai et AssetMapperTypeScriptBundle ; speaker au Forum PHP 2026, talk redonné au meetup PHP d’EPITECH Nancy.'],
@@ -77,7 +84,7 @@ export const profile = {
         en: [
           ['Internal project-tracking application, AI-first.', 'Built with a Product Manager in a team of three and delivered through the multi-agent pipeline I built: tickets and mockups are read from YouTrack, agents implement and test, then automated review skills check the code, the mockups, the design system and accessibility. A developer validates before every merge. Several complete user stories a day; nearly half of a ~160-feature backlog shipped in two months.'],
           ['Stealth Communications, New York.', 'Contributed to a legacy-to-hexagonal migration, done in small steps with no downtime. With the team, developed the Admin API and back-office, Meilisearch search and real-time interfaces with Mercure. Fully remote, async, in English.'],
-          ['Code-quality audit engine.', 'About 40 custom PHPStan rules that replaced a manual review: a client audit went from several days to under an hour, and deliverables became consistent from one client to the next.'],
+          ['Code-quality audit engine.', 'About 40 custom PHPStan rules that replaced a manual review: a project audit went from several days to under an hour, and deliverables became consistent from one project to the next.'],
           ['Allopneus, online tyre retailer.', 'Payment, order and invoicing flows for 5,000 to 12,000 orders a day, where financial data had to stay consistent across business units; on call and incident response.'],
           ['French Ministry of the Interior.', 'Reinforcement on a police evidence chain-of-custody system: fixes, a recurring data export, tests and CI.'],
           ['Open source & speaking.', 'Author of TurboToastBundle; merged contributions to pylint, Symfony docs, GotenbergBundle and Twig, with pull requests under review on symfony/ai and AssetMapperTypeScriptBundle; Forum PHP 2026 speaker, talk given again at the EPITECH Nancy PHP meetup.'],
