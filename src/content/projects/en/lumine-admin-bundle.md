@@ -19,3 +19,7 @@ Building a Symfony back office is still repetitive: lists, filters, forms, expor
 - Symfony 8-ready constraints and deprecation fixes.
 - PHPUnit tests, Vitest tests for the Stimulus controllers and Playwright end-to-end runs, with a documented demo application.
 - Development driven by a backlog and recorded architecture decisions.
+
+## Outcome
+
+Not released yet, and not used anywhere outside the demo application.

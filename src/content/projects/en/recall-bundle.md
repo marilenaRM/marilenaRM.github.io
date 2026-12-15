@@ -15,7 +15,7 @@ A developer joining a project reads a lot and forgets fast. This spike measures 
 - Cards that expire with the code: every fact is fingerprinted, and a change regenerates its cards on the next `recall:sync`.
 - Model-based deduplication after each sync, never dropping a card already in the deck.
 - FSRS scheduling per developer: the deck is committed, progress stays local.
-- A harness comparing the card prompt before and after a change.
+- A side-by-side comparison of the cards the prompt produces before and after each change.
 
 ## Outcome
 
