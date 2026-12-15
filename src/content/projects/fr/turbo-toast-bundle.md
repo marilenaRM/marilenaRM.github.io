@@ -1,6 +1,6 @@
 ---
 title: TurboToastBundle
-summary: Des messages flash Symfony qui ne touchent pas la session, pour que les pages restent cachables par Varnish ou un CDN.
+summary: Des messages flash Symfony qui ne touchent pas la session, pour que les pages restent en cache chez Varnish ou un CDN.
 role: Conception et développement
 context: open-source
 start: 2026-07-07
@@ -22,7 +22,7 @@ Un simple `addFlash()` ouvre la session : Symfony marque alors la réponse comme
 ## Ce que j'ai fait
 
 - Deux transports sans session : un Turbo Stream rendu dans la même réponse pour les flux AJAX, et un cookie de courte durée lu côté client après une redirection classique.
-- Un trait de contrôleur (`toast()`, `deferToast()`) et une fonction Twig pour le conteneur, dont les identifiants sont injectés depuis la configuration PHP pour que le JS ne dérive jamais.
+- Un trait de contrôleur (`toast()`, `deferToast()`) et une fonction Twig pour le conteneur, dont les identifiants sont injectés depuis la configuration PHP pour que le JS reste aligné sur le PHP.
 - Un panneau dans le profiler Symfony.
 - Une matrice CI sous Dagger qui couvre Symfony 6.4, 7.x et 8.x, Symfony UX 2 et 3, plus un passage en `--prefer-lowest`.
 - Une application de démo où chaque fonctionnalité est cliquable, testée de bout en bout avec Playwright.

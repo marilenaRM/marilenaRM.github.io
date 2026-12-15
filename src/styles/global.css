@@ -551,6 +551,11 @@ main,
   gap: 16px;
 }
 
+.bento-title {
+  margin: 24px 0 0;
+  font-size: 1.25rem;
+}
+
 .achievements {
   display: grid;
   gap: 16px;
@@ -594,7 +599,8 @@ main,
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .achievements {
+  .achievements,
+  .bento-title {
     grid-column: 1 / -1;
   }
 

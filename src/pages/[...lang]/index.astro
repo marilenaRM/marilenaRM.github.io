@@ -65,12 +65,13 @@ const lastName = rest.join(' ');
   <section class="section" id="about">
     <div class="container">
       <p class="eyebrow">// {t.about}</p>
-      <h2 class="section-title">{about.achievementsTitle}</h2>
+      <h2 class="section-title">{about.title}</h2>
       <div class="bento">
+        {about.before.map((paragraph) => <p class="panel prose-panel wide">{paragraph}</p>)}
+        <h3 class="bento-title">{about.achievementsTitle}</h3>
         <ul class="achievements">
           {about.achievements.map((achievement) => <li class="panel achievement">{achievement}</li>)}
         </ul>
-        {about.before.map((paragraph) => <p class="panel prose-panel wide">{paragraph}</p>)}
         {about.after.map((paragraph) => <p class="panel prose-panel">{paragraph}</p>)}
       </div>
     </div>
@@ -119,7 +120,7 @@ const lastName = rest.join(' ');
   <section class="section" id="experience">
     <div class="container">
       <p class="eyebrow">// {t.experience}</p>
-      <h2 class="section-title">{t.experience}</h2>
+      <h2 class="section-title">{t.experienceTitle}</h2>
       <ol class="timeline">
         {
           profile.experience.map((job) => (

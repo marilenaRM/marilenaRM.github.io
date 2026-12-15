@@ -20,7 +20,7 @@ Un développeur qui arrive sur un projet lit beaucoup et oublie vite. Ce spike m
 - Des cartes qui expirent avec le code : chaque fait a une empreinte, et une modification régénère ses cartes au prochain `recall:sync`.
 - Une déduplication par le modèle après chaque synchronisation, sans jamais supprimer une carte déjà dans le paquet.
 - Une planification FSRS par développeur : le paquet est commité, la progression reste locale.
-- Un banc de comparaison du prompt avant et après modification.
+- Un comparatif des cartes produites par le prompt avant et après chaque modification.
 
 ## Résultat
 

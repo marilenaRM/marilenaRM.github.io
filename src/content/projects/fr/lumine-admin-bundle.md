@@ -25,3 +25,7 @@ Monter un back-office Symfony reste répétitif : listes, filtres, formulaires, 
 - Contraintes compatibles Symfony 8 et correction des dépréciations.
 - Tests PHPUnit, tests des contrôleurs Stimulus avec Vitest et parcours de bout en bout avec Playwright, application de démo documentée.
 - Développement piloté par un backlog et des décisions d'architecture tracées.
+
+## Résultat
+
+Pas encore publié, ni utilisé ailleurs que dans l'application de démo.
