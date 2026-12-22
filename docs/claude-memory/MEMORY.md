@@ -1,0 +1,4 @@
+- [gh token in keyring](gh-keyring-sandbox.md) — run gh/git push outside the sandbox; re-add workflow scope after re-login; device-flow login from phone
+- [Dev environment pitfalls](site-dev-environment.md) — Node 22 via nvm PATH, never git add -A (sandbox dotfiles), shared preview on 4321
+- [Site copy policy](site-copy-policy.md) — LinkedIn texts harmonised, not verbatim; one voice, no repeated figures, no invented facts
+- [Deployment status](site-deployment-status.md) — live via Actions, PR #2 merged, squash-merge repo: rebase --onto (2026-12-15)
