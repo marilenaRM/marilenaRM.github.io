@@ -52,6 +52,10 @@ A project with no English file isn't published in English, and the build prints 
 
 The **Skills** section of the home page is computed from the `stack` of every published project: each technology links to the projects that use it.
 
+### Open source contributions
+
+`src/data/contributions.ts` lists the pull requests to other people's projects, with a one-line summary in each language. Whether each one is merged or still in review is fetched from the GitHub API at build time; a pull request closed without being merged disappears from the page. If the API is down, the list is shown without the badges.
+
 ### Profile, CV and preview image
 
 - Name, headline, bio and contact links: `src/data/profile.ts`.
@@ -83,6 +87,6 @@ npm run build
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds and deploys the site on every push to `main`, on demand, and once a week so the last push dates stay fresh.
+`.github/workflows/deploy.yml` builds and deploys the site on every push to `main`, on demand, and once a week so the last push dates and the state of the pull requests stay fresh.
 
 First-time setup: create the `marilenaRM/marilenaRM.github.io` repository, then go to *Settings → Pages* and set *Source* to **GitHub Actions**.

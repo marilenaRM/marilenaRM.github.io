@@ -82,7 +82,7 @@ export const profile = {
           ['Moteur d’audit de qualité de code.', 'J’ai écrit une quarantaine de règles PHPStan sur mesure pour remplacer une revue manuelle : un audit projet est passé de plusieurs jours à moins d’une heure, avec des livrables homogènes d’un projet à l’autre.'],
           ['Allopneus, vente de pneus en ligne.', 'J’ai travaillé sur les flux de paiement, de commande et de facturation, pour 5 000 à 12 000 commandes par jour, avec des données financières qui devaient rester cohérentes entre entités. J’assurais aussi l’astreinte et la gestion des incidents.'],
           ['Ministère de l’Intérieur.', 'J’ai renforcé l’équipe d’un système de suivi des scellés de la police : corrections, export de données récurrent, tests et CI.'],
-          ['Open source et conférences.', 'J’ai écrit TurboToastBundle et contribué à pylint, à la documentation Symfony, à GotenbergBundle et à Twig ; d’autres pull requests sont en revue sur symfony/ai et AssetMapperTypeScriptBundle. J’ai donné un talk au Forum PHP 2026, puis je l’ai redonné au meetup PHP d’EPITECH Nancy.'],
+          ['Open source et conférences.', 'J’ai écrit TurboToastBundle et contribué à Symfony AI, à la documentation de Symfony et de Twig, à pylint, à GotenbergBundle et à AssetMapperTypeScriptBundle. J’ai donné un talk au Forum PHP 2026, puis je l’ai redonné au meetup PHP d’EPITECH Nancy.'],
         ],
         en: [
           ['Internal project-tracking application, AI-first.', 'I built it with a Product Manager in a team of three, and shipped it through the multi-agent pipeline I designed: agents read tickets and mockups from YouTrack, implement and test, then automated reviews check the code, the mockups, the design system and accessibility. A developer validates before every merge. We ship several complete user stories a day, and nearly half of a backlog of about 160 features went out in two months.'],
@@ -90,7 +90,7 @@ export const profile = {
           ['Code-quality audit engine.', 'I wrote about 40 custom PHPStan rules to replace a manual review: a project audit went from several days to under an hour, with consistent deliverables from one project to the next.'],
           ['Allopneus, online tyre retailer.', 'I worked on payment, order and invoicing flows for 5,000 to 12,000 orders a day, where financial data had to stay consistent across business units. I was also on call and handled incidents.'],
           ['French Ministry of the Interior.', 'I joined the team behind a police evidence-tracking system: fixes, a recurring data export, tests and CI.'],
-          ['Open source & speaking.', 'I wrote TurboToastBundle and contributed to pylint, the Symfony docs, GotenbergBundle and Twig; more pull requests are under review on symfony/ai and AssetMapperTypeScriptBundle. I spoke at Forum PHP 2026, then gave the talk again at the EPITECH Nancy PHP meetup.'],
+          ['Open source & speaking.', 'I wrote TurboToastBundle and contributed to Symfony AI, the Symfony and Twig docs, pylint, GotenbergBundle and AssetMapperTypeScriptBundle. I spoke at Forum PHP 2026, then gave the talk again at the EPITECH Nancy PHP meetup.'],
         ],
       },
     },

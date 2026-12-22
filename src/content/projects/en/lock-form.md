@@ -2,6 +2,9 @@
 title: lock-form
 summary: Detects that a record changed between the moment a Symfony form was displayed and the moment it was submitted, with no change to form types and no Doctrine dependency.
 role: Design and development
+links:
+  - label: RFC opened on Symfony
+    url: https://github.com/symfony/symfony/issues/68357
 ---
 
 ## Context

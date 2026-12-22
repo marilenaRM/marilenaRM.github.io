@@ -1,0 +1,42 @@
+---
+import { contributions } from '../data/contributions';
+import { ui, type Lang } from '../i18n';
+import { getPullRequestState } from '../lib/github';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+
+const withState = await Promise.all(
+  contributions.map(async ({ repo, pulls }) => ({
+    repo,
+    pulls: (
+      await Promise.all(pulls.map(async (pull) => ({ ...pull, state: await getPullRequestState(repo, pull.number) })))
+    ).filter((pull) => pull.state !== 'closed'),
+  })),
+);
+const repos = withState.filter(({ pulls }) => pulls.length > 0);
+---
+
+<ul class="contributions">
+  {
+    repos.map(({ repo, pulls }) => (
+      <li class="panel contribution">
+        <h3 class="contribution-repo">
+          <a href={`https://github.com/${repo}`}>{repo}</a>
+        </h3>
+        <ul class="contribution-pulls">
+          {pulls.map(({ number, summary, state }) => (
+            <li>
+              <a href={`https://github.com/${repo}/pull/${number}`}>{summary[lang]}</a>
+              {state && <span class:list={['badge', state]}>{t.pullStates[state]}</span>}
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))
+  }
+</ul>

@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
+import Contributions from '../../components/Contributions.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import Terminal from '../../components/Terminal.astro';
 import { profile } from '../../data/profile';
@@ -90,6 +91,14 @@ const lastName = rest.join(' ');
       </section>
     )
   }
+
+  <section class="section" id="contributions">
+    <div class="container">
+      <p class="eyebrow">// open source</p>
+      <h2 class="section-title">{t.contributions}</h2>
+      <Contributions lang={lang} />
+    </div>
+  </section>
 
   {
     skills.length > 0 && (

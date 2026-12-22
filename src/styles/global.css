@@ -351,11 +351,13 @@ main,
   background: currentColor;
 }
 
-.badge.public {
+.badge.public,
+.badge.merged {
   color: var(--ok);
 }
 
-.badge.private {
+.badge.private,
+.badge.open {
   color: var(--warn);
 }
 
@@ -712,6 +714,42 @@ main,
   flex-wrap: wrap;
   gap: 4px 14px;
   font-size: 0.875rem;
+}
+
+/* ---------- Open source contributions ---------- */
+
+.contributions {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contribution {
+  padding: 20px 24px;
+  border-radius: 16px;
+}
+
+.contribution-repo {
+  margin: 0 0 10px;
+  font: 600 0.9375rem var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.contribution-pulls {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contribution-pulls li {
+  display: flex;
+  gap: 6px 24px;
+  align-items: baseline;
+  justify-content: space-between;
 }
 
 /* ---------- Experience timeline ---------- */
