@@ -7,6 +7,9 @@ start: 2026-11-23
 stack: [PHP, Symfony, Symfony UX, Docker]
 visibility: public
 repo: marilenaRM/lock-form
+links:
+  - label: RFC ouverte sur Symfony
+    url: https://github.com/symfony/symfony/issues/68357
 ---
 
 ## Contexte

@@ -2,7 +2,7 @@
 title: Lumine Admin Bundle
 summary: Un panneau d'administration Symfony qui génère le CRUD à partir de classes Resource annotées, en Symfony UX et Tailwind CSS.
 role: Conception et développement
-context: personal
+context: open-source
 start: 2026-07-22
 stack: [PHP, Symfony, Symfony UX, LiveComponent, Turbo, Stimulus, Tailwind CSS, Playwright, Vitest]
 visibility: public
