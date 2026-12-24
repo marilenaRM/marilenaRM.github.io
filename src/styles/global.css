@@ -899,6 +899,10 @@ dd {
   background: var(--field);
 }
 
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
 .prose code {
   font-family: var(--mono);
   font-size: 0.875em;
