@@ -89,14 +89,14 @@ export const domains: { domain: Text; where: string; period?: string; change: Te
 // Decisions that started from a user, told in three stops. `slug` links to a project page.
 export const cases: { title: Text; slug?: string; seen: Text; decided: Text; result: Text; figure?: Text }[] = [
   {
-    title: { fr: 'API publique, Decathlon', en: 'Public API, Decathlon' },
+    title: { fr: 'Les données sur les sports de Decathlon', en: 'Decathlon’s sports data' },
     seen: {
-      fr: 'Les abonnements à l’API étaient validés automatiquement. Les taux d’erreur remontés par la gateway montraient que ça ne suffisait pas.',
-      en: 'API subscriptions were approved automatically. The error rates from the gateway showed that it wasn’t enough.',
+      fr: 'Plus de cinquante équipes, internes et externes, branchaient leurs applications sur ces données, par une API publique. L’inscription était automatique, mais le suivi des appels montrait trop d’erreurs.',
+      en: 'More than fifty teams, internal and external, plugged their applications into this data, through a public API. Sign-up was automatic, but call monitoring showed too many errors.',
     },
     decided: {
-      fr: 'Remettre l’automatisation en question : accueillir chaque équipe interne une par une, et accepter les formats de locale qu’elles envoyaient vraiment.',
-      en: 'Question the automation: onboard internal teams one by one, and accept the locale formats they actually sent.',
+      fr: 'Remplacer l’inscription automatique par un accompagnement, une équipe interne à la fois. Et adapter l’API à leur façon d’indiquer la langue, au lieu de renvoyer une erreur.',
+      en: 'Replace automatic sign-up with personal support, one internal team at a time. And adapt the API to the way they specified the language, instead of returning an error.',
     },
     result: { fr: 'd’erreurs, et moins de demandes de support.', en: 'errors, and fewer support requests.' },
     figure: { fr: '−90 %', en: '−90%' },
