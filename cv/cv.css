@@ -1,0 +1,106 @@
+/* Printed CV, same type and line colours as the site. */
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-weight: 200 800;
+  src: url('../node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2');
+}
+
+@page {
+  size: A4;
+  margin: 13mm 15mm;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  color: #17150c;
+  font: 400 9.6pt/1.4 'Atkinson Hyperlegible Next', sans-serif;
+  print-color-adjust: exact;
+}
+
+a {
+  color: inherit;
+}
+
+header {
+  padding: 6mm 7mm;
+  background: #ffd02e;
+}
+
+h1 {
+  font-size: 27pt;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.role {
+  margin: 2mm 0 3mm;
+  font-size: 12pt;
+  font-weight: 600;
+}
+
+h2 {
+  margin: 5.5mm 0 2mm;
+  padding-top: 1.6mm;
+  border-top: 1.4mm solid var(--line, #17150c);
+  font-size: 14pt;
+  font-weight: 800;
+  line-height: 1.2;
+  break-after: avoid;
+}
+
+.experience {
+  --line: #c9240c;
+}
+
+.open-source {
+  --line: #1b3fd8;
+}
+
+.skills {
+  --line: #00693f;
+}
+
+h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 6mm;
+  margin-top: 3.5mm;
+  font-size: 11pt;
+  break-after: avoid;
+}
+
+h3 span {
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+article {
+  margin-top: 2.4mm;
+  break-inside: avoid;
+}
+
+h4 {
+  font-size: 9.8pt;
+  break-after: avoid;
+}
+
+ul {
+  padding-left: 4mm;
+}
+
+li {
+  margin-top: 0.7mm;
+  break-inside: avoid;
+}
+
+.stack {
+  margin-top: 0.8mm;
+  color: #55524a;
+  font-size: 8.8pt;
+}

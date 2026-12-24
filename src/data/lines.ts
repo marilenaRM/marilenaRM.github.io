@@ -55,7 +55,7 @@ export const domains: { domain: Text; where: string; period?: string; change: Te
       fr: 'Des données financières qui doivent rester cohérentes entre entités, et l’astreinte.',
       en: 'Financial data that has to stay consistent across business units, and being on call.',
     },
-    stack: [],
+    stack: ['Symfony', 'TypeScript', 'React', 'GraphQL', 'RabbitMQ'],
   },
   {
     domain: { fr: 'Migration d’un legacy, à New York', en: 'A legacy migration, in New York' },
@@ -64,7 +64,7 @@ export const domains: { domain: Text; where: string; period?: string; change: Te
       fr: 'Une architecture hexagonale par petites étapes, à distance, en asynchrone et en anglais.',
       en: 'A hexagonal architecture in small steps, fully remote, async and in English.',
     },
-    stack: ['Meilisearch', 'Mercure'],
+    stack: ['Symfony', 'PostgreSQL', 'Meilisearch', 'Mercure'],
   },
   {
     domain: { fr: 'Scellés de police', en: 'Police evidence' },
@@ -73,7 +73,7 @@ export const domains: { domain: Text; where: string; period?: string; change: Te
       fr: 'Rejoindre une équipe en place : corrections, export de données, tests et CI.',
       en: 'Joining an existing team: fixes, a data export, tests and CI.',
     },
-    stack: [],
+    stack: ['PHPUnit'],
   },
   {
     domain: { fr: 'Suivi de projets, AI-first', en: 'Project tracking, AI-first' },
@@ -82,7 +82,7 @@ export const domains: { domain: Text; where: string; period?: string; change: Te
       fr: 'Changer de façon de livrer : des agents implémentent et testent, un développeur valide chaque merge.',
       en: 'A new way to ship: agents implement and test, a developer validates every merge.',
     },
-    stack: ['Claude Code', 'YouTrack'],
+    stack: ['Symfony UX', 'Playwright', 'Claude Code', 'YouTrack'],
   },
 ];
 
@@ -91,8 +91,8 @@ export const cases: { title: Text; slug?: string; seen: Text; decided: Text; res
   {
     title: { fr: 'API publique, Decathlon', en: 'Public API, Decathlon' },
     seen: {
-      fr: 'Les abonnements à l’API étaient validés automatiquement, et des appels partaient en erreur.',
-      en: 'API subscriptions were approved automatically, and some calls ended in errors.',
+      fr: 'Les abonnements à l’API étaient validés automatiquement. Les taux d’erreur remontés par la gateway montraient que ça ne suffisait pas.',
+      en: 'API subscriptions were approved automatically. The error rates from the gateway showed that it wasn’t enough.',
     },
     decided: {
       fr: 'Remettre l’automatisation en question : accueillir chaque équipe interne une par une, et accepter les formats de locale qu’elles envoyaient vraiment.',

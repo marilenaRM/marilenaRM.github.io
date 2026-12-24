@@ -63,7 +63,7 @@ The home page is a transit map with one line per message: open source, adaptatio
 ### Profile, CV and preview image
 
 - Name, hero sentence, bio, experience and contact links: `src/data/profile.ts`.
-- CV: drop `public/cv-fr.pdf` and/or `public/cv-en.pdf`. The download button only shows up for the languages that have a file.
+- CV: drop `public/cv-fr.pdf` and/or `public/cv-en.pdf`. The download button only shows up for the languages that have a file. Their source is `cv/cv-fr.html` and `cv/cv-en.html`: after an edit, open the file in Chrome (with `node_modules` installed, for the font) and print it to PDF with background graphics on. The repository is public, so keep the phone number and address out of it.
 - `public/og.png` is the preview image shown when the link is shared (LinkedIn, Slack…).
 
 ## Import repositories as drafts

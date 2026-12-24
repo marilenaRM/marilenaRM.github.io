@@ -98,8 +98,10 @@ export const profile = {
       items: { fr: [], en: [] },
     },
   ],
-  // Contact links. Add e.g. { label: 'LinkedIn', url: '…' } or { label: 'E-mail', url: 'mailto:…' }.
+  // Contact links, in the hero and the footer.
   links: [
     { label: 'GitHub', url: 'https://github.com/marilenaRM' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/marilena-ruffelaere-748213258' },
+    { label: 'E-mail', url: 'mailto:marilena.ruffelaere@gmail.com' },
   ],
 };

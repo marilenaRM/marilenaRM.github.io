@@ -162,6 +162,18 @@ dd {
   gap: 16px;
 }
 
+.navbar-cv,
+.brand-name {
+  white-space: nowrap;
+}
+
+/* The hero button right below does the same job. */
+@media (max-width: 480px) {
+  .navbar-cv {
+    display: none;
+  }
+}
+
 .langs > * {
   display: grid;
   place-items: center;

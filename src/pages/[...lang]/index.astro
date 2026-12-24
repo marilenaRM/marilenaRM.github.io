@@ -49,7 +49,7 @@ const legend = {
           <div class="actions">
             {cv && <a href={cv} class="btn btn-primary" download>{t.downloadCv} <span aria-hidden="true">↓</span></a>}
             <a href="#projects" class:list={['btn', cv ? 'btn-ghost' : 'btn-primary']}>{t.seeProjects}</a>
-            {profile.links.map((link) => <a href={link.url} class="btn btn-ghost">{link.label} <span aria-hidden="true">↗</span></a>)}
+            {profile.links.map((link) => <a href={link.url} class="btn btn-ghost">{link.label}{!link.url.startsWith('mailto:') && <span aria-hidden="true">↗</span>}</a>)}
           </div>
         </div>
       </div>
