@@ -89,14 +89,14 @@ export const domains: { domain: Text; where: string; period?: string; change: Te
 // Decisions that started from a user, told in three stops. `slug` links to a project page.
 export const cases: { title: Text; slug?: string; seen: Text; decided: Text; result: Text; figure?: Text }[] = [
   {
-    title: { fr: 'API publique, Decathlon', en: 'Public API, Decathlon' },
+    title: { fr: 'Les données sur les sports de Decathlon', en: 'Decathlon’s sports data' },
     seen: {
-      fr: 'Les abonnements à l’API étaient validés automatiquement. Les taux d’erreur remontés par la gateway montraient que ça ne suffisait pas.',
-      en: 'API subscriptions were approved automatically. The error rates from the gateway showed that it wasn’t enough.',
+      fr: 'Plus de cinquante équipes, internes et externes, branchaient leurs applications sur ces données, par une API publique. L’inscription était automatique, mais le suivi des appels montrait trop d’erreurs.',
+      en: 'More than fifty teams, internal and external, plugged their applications into this data, through a public API. Sign-up was automatic, but call monitoring showed too many errors.',
     },
     decided: {
-      fr: 'Remettre l’automatisation en question : accueillir chaque équipe interne une par une, et accepter les formats de locale qu’elles envoyaient vraiment.',
-      en: 'Question the automation: onboard internal teams one by one, and accept the locale formats they actually sent.',
+      fr: 'Remplacer l’inscription automatique par un accompagnement, une équipe interne à la fois. Et adapter l’API à leur façon d’indiquer la langue, au lieu de renvoyer une erreur.',
+      en: 'Replace automatic sign-up with personal support, one internal team at a time. And adapt the API to the way they specified the language, instead of returning an error.',
     },
     result: { fr: 'd’erreurs, et moins de demandes de support.', en: 'errors, and fewer support requests.' },
     figure: { fr: '−90 %', en: '−90%' },
@@ -118,19 +118,19 @@ export const cases: { title: Text; slug?: string; seen: Text; decided: Text; res
     },
   },
   {
-    title: { fr: 'Fonds manquants', en: 'Missing funds' },
+    title: { fr: 'Le service client d’une appli d’épargne (étude de cas)', en: 'Customer support for a savings app (case study)' },
     slug: 'ai-test-in-app-missing-funds',
     seen: {
-      fr: 'Des clients signalent un fonds absent en texte libre. Un opérateur doit retrouver l’instrument exact.',
-      en: 'Customers report a missing fund in free text. An operator has to find the exact instrument.',
+      fr: 'Dans une appli fictive de suivi d’épargne, des clients écrivent parce qu’un de leurs placements n’y figure pas. Une personne lit chaque message, cherche le bon produit et répond : environ 24 heures de travail par semaine.',
+      en: 'In a fictional app for tracking savings, customers write in because one of their investments isn’t listed. Someone reads each message, looks up the right product and replies: about 24 hours of work a week.',
     },
     decided: {
-      fr: 'Commencer par les deux décisions qui prennent le plus de temps. L’IA lit le message, les règles métier décident.',
-      en: 'Start with the two decisions that take the most time. AI reads the message, business rules decide.',
+      fr: 'Confier à l’IA la lecture des messages, et rien d’autre. Ce sont des règles écrites, donc vérifiables, qui proposent la réponse.',
+      en: 'Let AI read the messages, and nothing else. Written rules, which can be checked, propose the answer.',
     },
     result: {
-      fr: 'L’opérateur garde un écran de revue pour tout ce qui demande son jugement.',
-      en: 'The operator keeps a review screen for everything that needs their judgement.',
+      fr: 'Les cas sûrs partent tout seuls. Pour les autres, une personne valide une réponse déjà préparée, et le client ne reçoit pas de réponse au hasard.',
+      en: 'Safe cases go out on their own. For the rest, a person approves an answer that is already prepared, and customers don’t get a guess.',
     },
   },
 ];
@@ -154,7 +154,7 @@ export interface MapDrawing {
   stations: Station[];
 }
 
-const funds: Text = { fr: 'Fonds manquants', en: 'Missing funds' };
+const savings: Text = { fr: 'Appli d’épargne', en: 'Savings app' };
 const surveys: Text = { fr: 'Enquêtes', en: 'Surveys' };
 const tracking: Text = { fr: 'Suivi de projets', en: 'Project tracking' };
 const ministry: Text = { fr: 'Intérieur', en: 'Ministry' };
@@ -184,7 +184,7 @@ export const wideMap: MapDrawing = {
     { x: 1150, y: 450, name: 'Symfony', side: 'bottom' },
     { x: 420, y: 50, name: 'Support', side: 'left' },
     { x: 540, y: 370, name: surveys, side: 'top' },
-    { x: 930, y: 370, name: funds, side: 'top' },
+    { x: 930, y: 370, name: savings, side: 'top' },
     { x: 1130, y: 370, name: tracking, side: 'top' },
   ],
 };
@@ -209,7 +209,7 @@ export const narrowMap: MapDrawing = {
     { x: 250, y: 295, name: 'Gotenberg', side: 'right' },
     { x: 250, y: 380, name: 'lock-form', side: 'bottom-right', hub: true },
     { x: 250, y: 440, name: 'Symfony', side: 'right' },
-    { x: 180, y: 380, name: funds, side: 'bottom' },
+    { x: 180, y: 380, name: savings, side: 'bottom' },
     { x: 325, y: 380, name: surveys, side: 'top' },
   ],
 };

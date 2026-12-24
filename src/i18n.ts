@@ -32,7 +32,7 @@ export const ui = {
       product: {
         name: 'Produit et utilisateurs',
         title: 'Partir de la personne qui s’en sert',
-        lead: 'Je travaille en direct avec les product managers et des interlocuteurs non techniques. Trois décisions qui viennent de là.',
+        lead: 'Je travaille en direct avec les product managers et des interlocuteurs non techniques. Voici trois décisions qui partent du problème de l’utilisateur.',
       },
     },
     legend: {
@@ -88,7 +88,7 @@ export const ui = {
       product: {
         name: 'Product and users',
         title: 'Starting from the person who uses it',
-        lead: 'I work directly with product managers and non-technical people. Three decisions that came from there.',
+        lead: 'I work directly with product managers and non-technical people. Here are three decisions that start from the user’s problem.',
       },
     },
     legend: {
