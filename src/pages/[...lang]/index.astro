@@ -2,10 +2,13 @@
 import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import Contributions from '../../components/Contributions.astro';
+import LineHeading from '../../components/LineHeading.astro';
+import LineMap from '../../components/LineMap.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import Terminal from '../../components/Terminal.astro';
+import { cases, domains, lineIds, narrowMap, wideMap } from '../../data/lines';
 import { profile } from '../../data/profile';
 import { langParam, langs, localePath, ui, type Lang } from '../../i18n';
+import { countContributions, getContributions } from '../../lib/contributions';
 import { getCv } from '../../lib/cv';
 import { formatPeriod, getProjects, getSkills } from '../../lib/projects';
 
@@ -20,135 +23,178 @@ const t = ui[lang];
 const projects = await getProjects(lang);
 const featured = projects.filter((p) => p.data.featured);
 const others = projects.filter((p) => !p.data.featured);
+const slugs = new Set(projects.map((p) => p.slug));
 const skills = getSkills(projects);
+const repos = await getContributions();
+const totals = countContributions(repos);
 const cv = getCv(lang);
 const alternates = Object.fromEntries(langs.map((l) => [l, localePath(l)]));
-const about = profile.about[lang];
-const [firstName, ...rest] = profile.name.split(' ');
-const lastName = rest.join(' ');
+const legend = {
+  'open-source': totals.merged ? t.legend.merged(totals.merged, totals.mergedRepos) : t.legend.pulls(totals.pulls, totals.repos),
+  adaptation: t.legend.domains(domains.length),
+  product: t.legend.product,
+};
 ---
 
 <Base lang={lang} alternates={alternates}>
   <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <p class="status"><span class="status-dot" aria-hidden="true"></span>{profile.role} · {profile.company}</p>
-        <h1 class="hero-title">
-          {firstName} <span class="gradient-text">{lastName}</span>
-        </h1>
-        <ul class="chips">
-          {profile.headline[lang].map((item) => <li>{item}</li>)}
-        </ul>
-        <p class="hero-intro">{profile.intro[lang]}</p>
-        <div class="actions">
-          {cv && <a href={cv} class="btn btn-primary" download>{t.downloadCv} <span aria-hidden="true">↓</span></a>}
-          <a href="#projects" class:list={['btn', cv ? 'btn-ghost' : 'btn-primary']}>{t.seeProjects} <span aria-hidden="true">↓</span></a>
-          {profile.links.map((link) => <a href={link.url} class="btn btn-ghost">{link.label} <span aria-hidden="true">↗</span></a>)}
+    <div class="container">
+      <div class="hero-head">
+        <div>
+          <h1 class="hero-title">{profile.name}</h1>
+          <p class="hero-role">{profile.role}, {profile.company}</p>
         </div>
-      </div>
-      <Terminal lang={lang} />
-    </div>
-
-    <div class="container">
-      <dl class="metrics">
-        {
-          profile.metrics.map((metric) => (
-            <div class="metric">
-              <dt class="metric-value">{metric.value[lang]}</dt>
-              <dd class="metric-label">{metric.label[lang]}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
-  </section>
-
-  <section class="section" id="about">
-    <div class="container">
-      <p class="eyebrow">// {t.about}</p>
-      <h2 class="section-title">{about.title}</h2>
-      <div class="bento">
-        {about.before.map((paragraph) => <p class="panel prose-panel wide">{paragraph}</p>)}
-        <h3 class="bento-title">{about.achievementsTitle}</h3>
-        <ul class="achievements">
-          {about.achievements.map((achievement) => <li class="panel achievement">{achievement}</li>)}
-        </ul>
-        {about.after.map((paragraph) => <p class="panel prose-panel">{paragraph}</p>)}
-      </div>
-    </div>
-  </section>
-
-  {
-    featured.length > 0 && (
-      <section class="section" id="projects">
-        <div class="container">
-          <p class="eyebrow">// {t.projects}</p>
-          <h2 class="section-title">{t.featured}</h2>
-          <div class="cards">
-            {featured.map((project) => <ProjectCard project={project} lang={lang} />)}
+        <div>
+          <p class="hero-lead">{profile.lead[lang]}</p>
+          <div class="actions">
+            {cv && <a href={cv} class="btn btn-primary" download>{t.downloadCv} <span aria-hidden="true">↓</span></a>}
+            <a href="#projects" class:list={['btn', cv ? 'btn-ghost' : 'btn-primary']}>{t.seeProjects}</a>
+            {profile.links.map((link) => <a href={link.url} class="btn btn-ghost">{link.label}{!link.url.startsWith('mailto:') && <span aria-hidden="true">↗</span>}</a>)}
           </div>
         </div>
-      </section>
-    )
-  }
+      </div>
 
-  <section class="section" id="contributions">
-    <div class="container">
-      <p class="eyebrow">// open source</p>
-      <h2 class="section-title">{t.contributions}</h2>
-      <Contributions lang={lang} />
+      <div class="network">
+        <LineMap drawing={wideMap} lang={lang} class="map-wide" />
+        <LineMap drawing={narrowMap} lang={lang} class="map-narrow" />
+        <nav aria-label={t.mapLabel}>
+          <ul class="legend">
+            {
+              lineIds.map((id, index) => (
+                <li>
+                  <a href={`#${id}`} class:list={['legend-link', id]}>
+                    <span class="line-number" aria-hidden="true">{index + 1}</span>
+                    <span>
+                      <strong>{t.lines[id].name}</strong>
+                      <span class="legend-text">{legend[id]}</span>
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
     </div>
   </section>
 
-  {
-    skills.length > 0 && (
-      <section class="section">
-        <div class="container">
-          <p class="eyebrow">// stack</p>
-          <h2 class="section-title">{t.skills}</h2>
-          <ul class="skills">
-            {skills.map((skill) => (
-              <li class="panel skill">
-                <span class="skill-head">
-                  <span class="skill-name">{skill.name}</span>
-                  <span class="skill-count">{skill.projects.length}</span>
-                </span>
-                <span class="skill-projects">
-                  {skill.projects.map((project) => (
-                    <a href={localePath(lang, `/projects/${project.slug}/`)}>{project.data.title}</a>
-                  ))}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )
-  }
+  <section class="section line open-source" id="open-source">
+    <div class="container line-track">
+      <LineHeading line="open-source" lang={lang} />
+      <Contributions lang={lang} repos={repos} totals={totals} />
+    </div>
+  </section>
+
+  <section class="section line adaptation" id="adaptation">
+    <div class="container line-track">
+      <LineHeading line="adaptation" lang={lang} />
+      <ol class="stops">
+        {
+          domains.map(({ domain, where, period, change, stack }) => (
+            <li class="stop stop-split">
+              <div>
+                <h3 class="stop-title">{domain[lang]}</h3>
+                <p class="stop-where">{[where, period].filter(Boolean).join(', ')}</p>
+              </div>
+              <div>
+                <p class="stop-text">{change[lang]}</p>
+                {stack.length > 0 && <div class="tags">{stack.map((tech) => <span class="tag">{tech}</span>)}</div>}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section line product" id="product">
+    <div class="container line-track">
+      <LineHeading line="product" lang={lang} />
+      <div class="stops">
+        {
+          cases.map(({ title, slug, seen, decided, result, figure }) => (
+            <article class="stop">
+              <h3 class="stop-title">
+                {slug && slugs.has(slug) ? <a href={localePath(lang, `/projects/${slug}/`)}>{title[lang]}</a> : title[lang]}
+              </h3>
+              <dl class="case">
+                <div><dt>{t.caseSteps.seen}</dt><dd>{seen[lang]}</dd></div>
+                <div><dt>{t.caseSteps.decided}</dt><dd>{decided[lang]}</dd></div>
+                <div class="case-result">
+                  <dt>{t.caseSteps.result}</dt>
+                  <dd>{figure && <strong class="case-figure">{figure[lang]}</strong>} {result[lang]}</dd>
+                </div>
+              </dl>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="container">
+      <h2 class="section-title">{t.projects}</h2>
+      {featured.length > 0 && <div class="cards">{featured.map((project) => <ProjectCard project={project} lang={lang} />)}</div>}
+      <ul class="rows">
+        {
+          others.map((project) => (
+            <li>
+              <a href={localePath(lang, `/projects/${project.slug}/`)} class="row">
+                <span class="row-title">{project.data.title}</span>
+                <span class="row-summary">{project.data.summary}</span>
+                <span class="row-period">{formatPeriod(project.data, lang)}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      {
+        skills.length > 0 && (
+          <>
+            <h3 class="sub-title">{t.skills}</h3>
+            <ul class="skills">
+              {skills.map((skill) => (
+                <li>
+                  <strong>{skill.name}</strong>
+                  <span class="skill-projects">
+                    {skill.projects.map((project) => (
+                      <a href={localePath(lang, `/projects/${project.slug}/`)}>{project.data.title}</a>
+                    ))}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      }
+    </div>
+  </section>
 
   <section class="section" id="experience">
     <div class="container">
-      <p class="eyebrow">// {t.experience}</p>
       <h2 class="section-title">{t.experienceTitle}</h2>
-      <ol class="timeline">
+      <div class="about">{profile.about[lang].map((paragraph) => <p>{paragraph}</p>)}</div>
+      <ol class="jobs">
         {
           profile.experience.map((job) => (
-            <li class="timeline-item">
-              <div class="panel timeline-card">
-                <div class="timeline-head">
-                  <h3 class="timeline-company">{job.company}</h3>
-                  <span class="timeline-period">{job.period[lang]}</span>
-                </div>
-                <p class="timeline-title">{job.title[lang]}</p>
-                <p class="timeline-summary">{job.summary[lang]}</p>
+            <li class="job">
+              <p class="job-period">{job.period[lang]}</p>
+              <div>
+                <h3 class="job-company">{job.company}</h3>
+                <p class="job-title">{job.title[lang]}</p>
+                <p>{job.summary[lang]}</p>
                 {job.items[lang].length > 0 && (
-                  <ul class="timeline-items">
-                    {job.items[lang].map(([lead, text]) => (
-                      <li>
-                        <strong>{lead}</strong> {text}
-                      </li>
-                    ))}
-                  </ul>
+                  <details>
+                    <summary>{t.jobDetails}<span class="visually-hidden"> {job.company}</span></summary>
+                    <ul>
+                      {job.items[lang].map(([lead, text]) => (
+                        <li>
+                          <strong>{lead}</strong> {text}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
                 )}
               </div>
             </li>
@@ -159,41 +205,14 @@ const lastName = rest.join(' ');
   </section>
 
   {
-    others.length > 0 && (
-      <section class="section" id={featured.length > 0 ? undefined : 'projects'}>
-        <div class="container">
-          <p class="eyebrow">// {t.projects}</p>
-          <h2 class="section-title">{featured.length > 0 ? t.otherProjects : t.projects}</h2>
-          <ul class="rows">
-            {others.map((project) => (
-              <li>
-                <a href={localePath(lang, `/projects/${project.slug}/`)} class="panel row">
-                  <span class="row-period">{formatPeriod(project.data, lang)}</span>
-                  <span class="row-body">
-                    <span class="row-title">{project.data.title}</span>
-                    <span class="row-summary">{project.data.summary}</span>
-                  </span>
-                  <span class:list={['badge', project.data.visibility]}>{t[project.data.visibility]}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )
-  }
-
-  {
     cv && (
-      <section class="section">
-        <div class="container">
-          <div class="cta">
-            <div>
-              <h2 class="cta-title">{t.ctaTitle}</h2>
-              <p>{t.ctaText}</p>
-            </div>
-            <a href={cv} class="btn btn-primary" download>{t.downloadCv} <span aria-hidden="true">↓</span></a>
+      <section class="cta">
+        <div class="container cta-inner">
+          <div>
+            <h2 class="section-title">{t.ctaTitle}</h2>
+            <p>{t.ctaText}</p>
           </div>
+          <a href={cv} class="btn btn-primary" download>{t.downloadCv} <span aria-hidden="true">↓</span></a>
         </div>
       </section>
     )

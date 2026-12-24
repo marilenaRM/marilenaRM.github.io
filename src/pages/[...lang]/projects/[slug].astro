@@ -40,7 +40,7 @@ const dateFormat = new Intl.DateTimeFormat(t.locale, { dateStyle: 'long' });
 <Base lang={lang} alternates={alternates} title={title} description={summary}>
   <div class="hero hero-compact">
     <div class="container">
-      <a href={localePath(lang)} class="back">{t.allProjects}</a>
+      <a href={`${localePath(lang)}#projects`} class="back">{t.allProjects}</a>
       <h1 class="project-title">{title}</h1>
       <p class="project-lead">{summary}</p>
     </div>
@@ -48,7 +48,7 @@ const dateFormat = new Intl.DateTimeFormat(t.locale, { dateStyle: 'long' });
 
   <section class="section">
     <div class="container project-layout">
-      <aside class="panel project-meta">
+      <aside class="project-meta">
         <dl>
           <div><dt>{t.period}</dt><dd>{formatPeriod(project.data, lang)}</dd></div>
           {role && <div><dt>{t.role}</dt><dd>{role}</dd></div>}

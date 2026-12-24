@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Marilena Ruffelaere, CV</title>
+    <link rel="stylesheet" href="cv.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Marilena Ruffelaere</h1>
+      <p class="role">Senior Software Engineer</p>
+      <p>France · <a href="mailto:marilena.ruffelaere@gmail.com">marilena.ruffelaere@gmail.com</a> · <a href="https://marilenarm.github.io/en/">marilenarm.github.io</a> · <a href="https://github.com/marilenaRM">GitHub</a> · <a href="https://www.linkedin.com/in/marilena-ruffelaere-748213258">LinkedIn</a></p>
+    </header>
+    <section>
+      <h2>Profile</h2>
+      <p>Software engineer with almost 8 years in production, currently a consultant at SensioLabs, the company behind Symfony. I own what I build end to end and stay long enough to live with it. Backend at heart, with TypeScript and React in production, server-rendered UIs and Kubernetes deployments. Usually productive on a new domain or stack within a few weeks.</p>
+    </section>
+    <section class="experience">
+      <h2>Experience</h2>
+      <h3>Consultant (Software Engineer), SensioLabs <span>Jun 2023 – present</span></h3>
+      <article>
+        <h4>Internal project-tracking application</h4>
+        <p>Steering tool for client projects, in a team of three with a Product Manager.</p>
+        <ul>
+          <li>Designed a multi-agent delivery pipeline on Claude Code: tickets and mockups read from YouTrack, agents implement and test, automated reviews check code, mockups, design system and accessibility.</li>
+          <li>Adopted by the whole team: nearly half of a backlog of about 160 features shipped in two months. A developer validates every merge.</li>
+          <li>Server-rendered reactive UIs, from mockup to production.</li>
+        </ul>
+        <p class="stack">PHP 8.5, Symfony 8.1, PostgreSQL, Symfony UX, FrankenPHP, Kubernetes, Helm, GitLab CI, Behat, Playwright</p>
+      </article>
+      <article>
+        <h4>Stealth Communications, New York</h4>
+        <ul>
+          <li>Migration of a legacy application to a hexagonal architecture, in small increments with no service interruption.</li>
+          <li>With the team: admin API, back office, Meilisearch search and real-time interfaces with Mercure. Fully remote, async, in English.</li>
+        </ul>
+        <p class="stack">PHP 8.4, Symfony 7.3, PostgreSQL, Meilisearch, Mercure, Docker, GitLab CI</p>
+      </article>
+      <article>
+        <h4>Internal code-quality audit engine</h4>
+        <ul>
+          <li>About 40 custom PHPStan rules in place of a manual review: an audit went from several days to under an hour.</li>
+        </ul>
+      </article>
+      <article>
+        <h4>Allopneus, online tyre retailer</h4>
+        <ul>
+          <li>Payment, order and invoicing flows for 5,000 to 12,000 orders a day, with financial data consistent across business units and external systems.</li>
+          <li>On call and incident response: triage, fix, post-mortem.</li>
+        </ul>
+        <p class="stack">PHP 7.4, Symfony 5.4, TypeScript, React 18, GraphQL, RabbitMQ, Redis</p>
+      </article>
+      <article>
+        <h4>French Ministry of the Interior</h4>
+        <ul>
+          <li>Joined the team behind the police evidence-tracking system: fixes, a recurring data export, PHPUnit tests and CI.</li>
+        </ul>
+      </article>
+      <h3>Consultant (Software Engineer), SII Group, at Decathlon <span>Feb 2019 – Mar 2023</span></h3>
+      <article>
+        <h4>Public sports-reference API</h4>
+        <p>More than 50 internal and external consumers, about 500,000 requests a day.</p>
+        <ul>
+          <li>Designed, built and ran it for more than two years. Versioning never broke an integration.</li>
+          <li>Replaced automatic subscription approval with one-to-one onboarding of internal teams, and accepted the locale formats consumers actually sent: 90% fewer errors, fewer support requests.</li>
+          <li>Decided what to cache, rate-limit or deprecate from per-consumer usage, error rates and latency.</li>
+          <li>Kafka pipeline for change events, with retries and dead letters.</li>
+        </ul>
+        <p class="stack">PHP 8.2, Symfony 6, API Platform, Kafka, PostgreSQL, Kubernetes, Helm, GCP, Gravitee.io</p>
+      </article>
+      <article>
+        <h4>Employee-survey platform</h4>
+        <ul>
+          <li>Complete backend of a tool used by about 100,000 employees in some 50 countries, from requirements analysis to user support.</li>
+          <li>Mentored junior developers and apprentices through code and design reviews.</li>
+        </ul>
+        <p class="stack">PHP 7.4, Symfony 4.4, API Platform, PostgreSQL, Kubernetes, React</p>
+      </article>
+      <h3>Career break <span>Mar 2016 – Sep 2018</span></h3>
+      <h3>Store Manager, Argor <span>Oct 2012 – Feb 2016</span></h3>
+      <p>Stock, sales and negotiation.</p>
+      <h3>Technical Sales Engineer, COMSOL France <span>Sep 2007 – Aug 2012</span></h3>
+      <p>Support, seminars and COMSOL Multiphysics training for industrial and academic R&amp;D teams.</p>
+    </section>
+    <section class="open-source">
+      <h2>Open source and speaking</h2>
+      <ul>
+        <li><b>TurboToastBundle</b>, author: session-free, HTTP-cacheable flash notifications for Symfony.</li>
+        <li><b>lock-form</b>, prototype: concurrent-edit detection in Symfony forms, proposed to Symfony in an RFC.</li>
+        <li><b>Merged pull requests</b> to Symfony AI, pylint, the Symfony docs, Twig, GotenbergBundle and AssetMapperTypeScriptBundle.</li>
+        <li><b>Forum PHP 2026</b>: talk on authorisation with Symfony Voters, given again at the EPITECH Nancy PHP meetup.</li>
+      </ul>
+    </section>
+    <section class="skills">
+      <h2>Skills</h2>
+      <ul>
+        <li><b>Mastered:</b> PHP 8, Symfony, REST and GraphQL APIs, API Platform, PostgreSQL, Doctrine, Kafka, RabbitMQ, hexagonal architecture and DDD, legacy migration, PHPUnit, Behat, PHPStan, Docker, GitHub and GitLab CI/CD</li>
+        <li><b>Practised:</b> TypeScript, React, Symfony UX, Playwright, Cypress, Jest, Kubernetes, Helm, GCP, Redis, Meilisearch, Mercure, Datadog, Sentry, Grafana, Claude Code</li>
+        <li><b>Learning:</b> Python (personal RAG project)</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Education and languages</h2>
+      <ul>
+        <li>MSc, Mathematical Engineering, Université Savoie Mont Blanc, 2007</li>
+        <li>BSc, Applied Mathematics and Computer Science, Université Savoie Mont Blanc, 2005</li>
+        <li>Full-stack Developer Program, ASTON, 2019</li>
+        <li>French and Romanian: native. English: fluent. Spanish: elementary.</li>
+      </ul>
+    </section>
+  </body>
+</html>

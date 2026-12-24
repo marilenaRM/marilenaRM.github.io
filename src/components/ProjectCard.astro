@@ -1,5 +1,5 @@
 ---
-import { localePath, ui, type Lang } from '../i18n';
+import { localePath, type Lang } from '../i18n';
 import { formatPeriod, type Project } from '../lib/projects';
 
 interface Props {
@@ -8,13 +8,12 @@ interface Props {
 }
 
 const { project, lang } = Astro.props;
-const { title, summary, stack, visibility } = project.data;
+const { title, summary, stack } = project.data;
 ---
 
-<a href={localePath(lang, `/projects/${project.slug}/`)} class="panel project-card">
+<a href={localePath(lang, `/projects/${project.slug}/`)} class="project-card">
   <span class="card-meta">
     <span>{formatPeriod(project.data, lang)}</span>
-    <span class:list={['badge', visibility]}>{ui[lang][visibility]}</span>
   </span>
   <span class="card-title">{title}</span>
   <span class="card-summary">{summary}</span>

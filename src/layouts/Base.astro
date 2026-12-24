@@ -1,5 +1,5 @@
 ---
-import '@fontsource-variable/geist';
+import '@fontsource-variable/atkinson-hyperlegible-next';
 import '@fontsource-variable/geist-mono';
 import '../styles/global.css';
 import { profile } from '../data/profile';
@@ -20,11 +20,6 @@ const pageTitle = title ? `${title} · ${profile.name}` : `${profile.name} — $
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
 const cv = getCv(lang);
-const [firstName, ...lastName] = profile.name.split(' ');
-const initials = profile.name
-  .split(' ')
-  .map((part) => part[0])
-  .join('');
 ---
 
 <!doctype html>
@@ -79,8 +74,8 @@ const initials = profile.name
     <header class="navbar">
       <div class="navbar-inner">
         <a href={localePath(lang)} class="brand" aria-label={t.home}>
-          <span class="brand-mark" aria-hidden="true">{initials}</span>
-          <span class="brand-name">{firstName}<span class="brand-accent">{lastName.join(' ')}</span></span>
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="brand-name">{profile.name}</span>
         </a>
         <nav class="navbar-end">
           {cv && <a href={cv} class="navbar-cv" download>CV ↓</a>}
@@ -100,11 +95,6 @@ const initials = profile.name
         </nav>
       </div>
     </header>
-    <div class="backdrop" aria-hidden="true">
-      <span class="blob blob-1"></span>
-      <span class="blob blob-2"></span>
-      <span class="blob blob-3"></span>
-    </div>
     <main>
       <slot />
     </main>

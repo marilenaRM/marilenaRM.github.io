@@ -1,0 +1,18 @@
+---
+import { lineIds, type LineId } from '../data/lines';
+import { ui, type Lang } from '../i18n';
+
+interface Props {
+  line: LineId;
+  lang: Lang;
+}
+
+const { line, lang } = Astro.props;
+const { title, lead } = ui[lang].lines[line];
+---
+
+<header class="line-heading">
+  <span class="line-number" aria-hidden="true">{lineIds.indexOf(line) + 1}</span>
+  <h2 class="section-title">{title}</h2>
+  <p class="section-lead">{lead}</p>
+</header>
