@@ -1,0 +1,34 @@
+---
+import { lineIds, type MapDrawing } from '../data/lines';
+import type { Lang } from '../i18n';
+
+interface Props {
+  drawing: MapDrawing;
+  lang: Lang;
+  class: string;
+}
+
+// Decorative: the legend next to it carries the same information as text and links.
+const { drawing, lang, class: className } = Astro.props;
+const offsets = {
+  top: { dx: 0, dy: -20, anchor: 'middle' },
+  bottom: { dx: 0, dy: 31, anchor: 'middle' },
+  left: { dx: -20, dy: 5, anchor: 'end' },
+  'bottom-right': { dx: 14, dy: 30, anchor: 'start' },
+  right: { dx: 20, dy: 5, anchor: 'start' },
+} as const;
+---
+
+<svg class:list={['map', className]} viewBox={`0 0 ${drawing.width} ${drawing.height}`} aria-hidden="true">
+  {lineIds.map((id) => <path class:list={['map-line', id]} d={drawing.paths[id]} />)}
+  {
+    drawing.stations.map(({ x, y, name, side, hub }) => (
+      <g class:list={['station', { hub }]}>
+        <circle cx={x} cy={y} r={hub ? 13 : 7} />
+        <text x={x + offsets[side].dx} y={y + offsets[side].dy} text-anchor={offsets[side].anchor}>
+          {typeof name === 'string' ? name : name[lang]}
+        </text>
+      </g>
+    ))
+  }
+</svg>

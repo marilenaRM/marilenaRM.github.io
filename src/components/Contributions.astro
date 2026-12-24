@@ -1,34 +1,40 @@
 ---
-import { contributions } from '../data/contributions';
 import { ui, type Lang } from '../i18n';
-import { getPullRequestState } from '../lib/github';
+import type { ContributedRepo, ContributionTotals } from '../lib/contributions';
 
 interface Props {
   lang: Lang;
+  repos: ContributedRepo[];
+  totals: ContributionTotals;
 }
 
-const { lang } = Astro.props;
+const { lang, repos, totals } = Astro.props;
 const t = ui[lang];
-
-const withState = await Promise.all(
-  contributions.map(async ({ repo, pulls }) => ({
-    repo,
-    pulls: (
-      await Promise.all(pulls.map(async (pull) => ({ ...pull, state: await getPullRequestState(repo, pull.number) })))
-    ).filter((pull) => pull.state !== 'closed'),
-  })),
-);
-const repos = withState.filter(({ pulls }) => pulls.length > 0);
+const figures = [
+  ...(totals.merged === null
+    ? [{ value: totals.pulls, label: t.figures.pulls }]
+    : [
+        { value: totals.merged, label: t.figures.merged },
+        { value: totals.open ?? 0, label: t.figures.open },
+      ]),
+  { value: totals.repos, label: t.figures.repos },
+].filter(({ value }) => value > 0);
 ---
 
-<ul class="contributions">
+<dl class="figures">
+  {figures.map(({ value, label }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+</dl>
+
+<ul class="stops">
   {
     repos.map(({ repo, pulls }) => (
-      <li class="panel contribution">
-        <h3 class="contribution-repo">
-          <a href={`https://github.com/${repo}`}>{repo}</a>
+      <li class="stop stop-split">
+        <h3 class="stop-title">
+          <a href={`https://github.com/${repo}`}>
+            <span class="owner">{repo.split('/')[0]}/</span><wbr />{repo.split('/')[1].split(/(?<=[a-z])(?=[A-Z])/).map((word) => <>{word}<wbr /></>)}
+          </a>
         </h3>
-        <ul class="contribution-pulls">
+        <ul class="pulls">
           {pulls.map(({ number, summary, state }) => (
             <li>
               <a href={`https://github.com/${repo}/pull/${number}`}>{summary[lang]}</a>

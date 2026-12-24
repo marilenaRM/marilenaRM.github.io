@@ -54,11 +54,15 @@ The **Skills** section of the home page is computed from the `stack` of every pu
 
 ### Open source contributions
 
-`src/data/contributions.ts` lists the pull requests to other people's projects, with a one-line summary in each language. Whether each one is merged or still in review is fetched from the GitHub API at build time; a pull request closed without being merged disappears from the page. If the API is down, the list is shown without the badges.
+`src/data/contributions.ts` lists the pull requests to other people's projects, with a one-line summary in each language. Whether each one is merged or still in review is fetched from the GitHub API at build time; a pull request closed without being merged disappears from the page. If the API is down, the list is shown without the badges, and only the total is counted.
+
+### The three lines of the home page
+
+The home page is a transit map with one line per message: open source, adaptation, product and users. `src/data/lines.ts` holds the domains of line 2, the product decisions of line 3 and the coordinates of the map's stations, in a wide and a narrow version. The titles are in `src/i18n.ts`. Line 1 comes from the contributions above, and its totals are counted at build time.
 
 ### Profile, CV and preview image
 
-- Name, headline, bio and contact links: `src/data/profile.ts`.
+- Name, hero sentence, bio, experience and contact links: `src/data/profile.ts`.
 - CV: drop `public/cv-fr.pdf` and/or `public/cv-en.pdf`. The download button only shows up for the languages that have a file.
 - `public/og.png` is the preview image shown when the link is shared (LinkedIn, Slack…).
 

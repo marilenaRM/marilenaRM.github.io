@@ -4,67 +4,28 @@ export const profile = {
   name: 'Marilena Ruffelaere',
   role: 'Senior Software Engineer',
   company: 'SensioLabs',
-  // The rest of the LinkedIn headline, one item per "·" segment.
-  headline: {
-    fr: [
-      'Backend et API à fort trafic, architectures event-driven, modernisation de legacy',
-      'PHP/Symfony, TypeScript',
-      'Développement assisté par IA, validation humaine',
-      'Speaker Forum PHP 2026',
-    ],
-    en: [
-      'Backend & APIs at scale, event-driven systems, legacy modernisation',
-      'PHP/Symfony, TypeScript',
-      'Human-in-the-loop AI delivery',
-      'Forum PHP 2026 speaker',
-    ],
+  // Hero sentence, next to the map.
+  lead: {
+    fr: 'Je conçois et fais tourner des systèmes backend. Avant d’en écrire une ligne, je vérifie qu’on s’attaque au bon problème.',
+    en: 'I build and run backend systems. Before I write any of it, I check that we’re solving the right problem.',
   },
-  // First paragraph of About: the hook, shown in the hero.
+  // First paragraph of About: the hook, used as the meta description.
   intro: {
     fr: 'Je conçois et fais tourner des systèmes backend en production, jusqu’à 500 000 requêtes par jour, et avant d’en écrire une ligne, je vérifie qu’on s’attaque au bon problème : chez Decathlon, remettre en question une seule demande a fait baisser de 90 % les erreurs de notre API publique.',
     en: 'I build and run backend systems in production, up to 500,000 requests a day, and before I write any of it, I like to check that we’re solving the right problem: at Decathlon, questioning a single requirement cut errors on our public API by 90%.',
   },
-  // Figures quoted in the LinkedIn About and Experience sections, shown as key numbers.
-  metrics: [
-    { value: { fr: '500 000', en: '500,000' }, label: { fr: 'requêtes par jour sur l’API publique de Decathlon', en: 'requests a day on Decathlon’s public API' } },
-    { value: { fr: '−90 %', en: '−90%' }, label: { fr: 'd’erreurs après l’onboarding individuel des équipes', en: 'errors after one-to-one team onboarding' } },
-    { value: { fr: '50+', en: '50+' }, label: { fr: 'consommateurs, aucune intégration cassée', en: 'consumers, no integration ever broken' } },
-    { value: { fr: '< 1 h', en: '< 1 h' }, label: { fr: 'pour un audit projet, contre plusieurs jours', en: 'per project audit, down from several days' } },
-  ],
-  // Rest of About, in order: paragraphs, then the three achievements, then the closing paragraphs.
+  // Rest of About, above the experience list.
   about: {
-    fr: {
-      before: [
-        'En près de 8 ans de backend, j’ai travaillé pour Decathlon, un site de vente de pneus en ligne (flux de paiement et de commande, jusqu’à 12 000 commandes par jour), un client new-yorkais, le ministère de l’Intérieur et SensioLabs, l’entreprise à l’origine de Symfony. Avec le conseil, je change de domaine, et souvent de stack, tous les ans ou tous les deux ans. Il me faut en général quelques semaines pour être efficace, alors le langage compte moins pour moi que le problème et les gens.',
-      ],
-      title: 'Le problème avant le langage',
-      achievementsTitle: 'Trois réalisations qui me tiennent à cœur',
-      achievements: [
-        'Chez Decathlon, j’ai fait tourner l’API publique de référentiel sportif pendant plus de deux ans pour plus de cinquante consommateurs, et aucune montée de version n’a cassé d’intégration. Les erreurs ont baissé de 90 % quand un onboarding individuel des équipes internes a remplacé l’inscription automatique.',
-        'J’ai construit un moteur d’audit sur une quarantaine de règles PHPStan maison : un audit projet qui prenait plusieurs jours prend maintenant moins d’une heure.',
-        'Mon équipe livre désormais avec le pipeline multi-agents que j’ai mis au point sur Claude Code : près de la moitié d’un backlog de 160 fonctionnalités est partie en deux mois. Des revues automatisées vérifient chaque changement, mais c’est un développeur qui décide de chaque merge. L’IA est un levier, elle ne me décharge de rien : le code livré, j’en réponds.',
-      ],
-      after: [
-        'Communiquer, c’était mon métier avant le code. Cinq ans en avant-vente technique chez COMSOL : j’animais des séminaires et j’aidais des équipes R&D à transformer des problèmes issus de tous les domaines de la physique en modèles qui tournent. Je travaille toujours comme ça, en direct avec les product managers et des interlocuteurs non techniques, en français comme en anglais. Au Forum PHP 2026, j’ai donné un talk sur la gestion des autorisations avec les Voters Symfony.',
-        'Stack à ce jour : PHP, Symfony, TypeScript/React, PostgreSQL, Kafka, RabbitMQ, Docker, Kubernetes, GCP, et Python sur un projet RAG perso. Master en ingénierie mathématique. Français et roumain langues maternelles, anglais courant.',
-      ],
-    },
-    en: {
-      before: [
-        'In almost 8 years of backend work, I’ve worked for Decathlon, an online tyre retailer (payment and order flows, up to 12,000 orders a day), a New York client, the French Ministry of the Interior and SensioLabs, the company behind Symfony. With a new domain, and often a new stack, every year or two in consulting, the language matters less to me than the problem and the people: I’m usually productive within a few weeks.',
-      ],
-      title: 'The problem before the language',
-      achievementsTitle: 'Three things I’m proud of',
-      achievements: [
-        'At Decathlon, I ran the public sports-reference API for more than fifty consumers over two years, and no version change ever broke an integration. Errors dropped by 90% once one-to-one onboarding of internal teams replaced automatic sign-ups.',
-        'I built an audit engine on about 40 custom PHPStan rules: a project audit that used to take several days now takes under an hour.',
-        'My team now ships through the multi-agent pipeline I set up on Claude Code, and nearly half of a 160-feature backlog went out in two months. Automated reviews check every change, but a developer makes the call on every merge. AI is leverage, never a transfer of responsibility: the code that ships is mine.',
-      ],
-      after: [
-        'Communication was my job before code was. For five years as a technical sales engineer at COMSOL, I ran seminars and helped R&D teams turn problems from every field of physics into working models. I still work that way, directly with product managers and non-technical people, in French or English. At Forum PHP 2026, I gave a talk on authorisation with Symfony Voters.',
-        'Stack so far: PHP, Symfony, TypeScript/React, PostgreSQL, Kafka, RabbitMQ, Docker, Kubernetes, GCP, and Python on a personal RAG project. MSc in Mathematical Engineering. Native French and Romanian, fluent English.',
-      ],
-    },
+    fr: [
+      'Communiquer, c’était mon métier avant le code. Cinq ans en avant-vente technique chez COMSOL : j’animais des séminaires et j’aidais des équipes R&D à transformer des problèmes issus de tous les domaines de la physique en modèles qui tournent. Je travaille toujours comme ça, en direct avec les product managers et des interlocuteurs non techniques, en français comme en anglais. Au Forum PHP 2026, j’ai donné un talk sur la gestion des autorisations avec les Voters Symfony.',
+      'L’IA est un levier, elle ne me décharge de rien : le code livré, j’en réponds.',
+      'Stack à ce jour : PHP, Symfony, TypeScript/React, PostgreSQL, Kafka, RabbitMQ, Docker, Kubernetes, GCP, et Python sur un projet RAG perso. Master en ingénierie mathématique. Français et roumain langues maternelles, anglais courant.',
+    ],
+    en: [
+      'Communication was my job before code was. For five years as a technical sales engineer at COMSOL, I ran seminars and helped R&D teams turn problems from every field of physics into working models. I still work that way, directly with product managers and non-technical people, in French or English. At Forum PHP 2026, I gave a talk on authorisation with Symfony Voters.',
+      'AI is leverage, never a transfer of responsibility: the code that ships is mine.',
+      'Stack so far: PHP, Symfony, TypeScript/React, PostgreSQL, Kafka, RabbitMQ, Docker, Kubernetes, GCP, and Python on a personal RAG project. MSc in Mathematical Engineering. Native French and Romanian, fluent English.',
+    ],
   },
   experience: [
     {
@@ -136,12 +97,6 @@ export const profile = {
       },
       items: { fr: [], en: [] },
     },
-  ],
-  // Public, checkable facts, rendered as the hero's code snippet: one method call per fact.
-  facts: [
-    { method: 'talks', comment: { fr: 'Forum PHP 2026 · les Voters de Symfony', en: 'Forum PHP 2026 · Symfony Voters' } },
-    { method: 'openSource', comment: { fr: 'TurboToastBundle, Twig, GotenbergBundle', en: 'TurboToastBundle, Twig, GotenbergBundle' } },
-    { method: 'stack', comment: { fr: 'PHP, Symfony, TypeScript, Kafka, Kubernetes', en: 'PHP, Symfony, TypeScript, Kafka, Kubernetes' } },
   ],
   // Contact links. Add e.g. { label: 'LinkedIn', url: '…' } or { label: 'E-mail', url: 'mailto:…' }.
   links: [
